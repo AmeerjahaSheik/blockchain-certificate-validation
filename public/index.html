@@ -2,15 +2,97 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>start with create-tailwind-app</title>  
-    <link rel="stylesheet" href="./assets/css/build/tailwind.css">
-
+    <title>Blockchain Based Certificate Validation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-image: url('/images/img01.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        input, textarea {
+            transition: border-color 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            border-color: #a78bfa;
+            outline: none;
+        }
+        button {
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
 </head>
-<body class="bg-gray-600">
+<body>
+    <h1 class="text-4xl font-bold text-black text-center py-6 mb-4 w-full" style="background-color: #ADD8E6;">
+        Blockchain Based Certificate Validation
+    </h1>
+    <div class="w-full h-[6px] bg-gradient-to-r from-blue-600 to-purple-600"></div>
 
-    <h2 class="p-10"> start </h2>
-    
+    <div class="card bg-white p-10 rounded-lg shadow-lg mt-10 w-full max-w-3xl">
+        <div class="grid grid-cols-1 gap-6">
+            <div class="flex items-center space-x-4">
+                <label for="rollNo" class="w-36 text-xl font-semibold text-gray-700">Roll No:</label>
+                <input type="text" id="rollNo" class="border-2 border-gray-300 rounded-lg p-3 flex-grow focus:ring-2 focus:ring-purple-500" placeholder="Enter Roll No" required>
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="studentName" class="w-36 text-xl font-semibold text-gray-700">Student Name:</label>
+                <input type="text" id="studentName" class="border-2 border-gray-300 rounded-lg p-3 flex-grow focus:ring-2 focus:ring-purple-500" placeholder="Enter Student Name" required>
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="contactNo" class="w-36 text-xl font-semibold text-gray-700">Contact No:</label>
+                <input type="text" id="contactNo" class="border-2 border-gray-300 rounded-lg p-3 flex-grow focus:ring-2 focus:ring-purple-500" placeholder="Enter Contact No" required>
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="certificateType" class="w-36 text-xl font-semibold text-gray-700">Certificate Type:</label>
+                <input type="text" id="certificateType" class="border-2 border-gray-300 rounded-lg p-3 flex-grow focus:ring-2 focus:ring-purple-500" placeholder="Enter Certificate Type (e.g., Inter, Degree)" required>
+            </div>
+            <div class="flex space-x-6 mt-6">
+                <div class="flex-1">
+                    <label for="saveFile" class="text-xl font-semibold text-gray-700">Upload Certificate:</label>
+                    <input type="file" id="saveFile" class="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-blue-500 file:text-white hover:file:bg-blue-600">
+                    <button id="saveCertificateButton" class="w-full bg-blue-500 text-white py-3 rounded-lg mt-2 hover:bg-blue-600 transition duration-300">Save Certificate</button>
+                </div>
+                <div class="flex-1">
+                    <label for="verifyFile" class="text-xl font-semibold text-gray-700">Verify Certificate:</label>
+                    <input type="file" id="verifyFile" class="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-green-500 file:text-white hover:file:bg-green-600">
+                    <button id="verifyCertificateButton" class="w-full bg-green-500 text-white py-3 rounded-lg mt-2 hover:bg-green-600 transition duration-300">Verify Certificate</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10">
+            <h2 class="text-2xl font-semibold text-gray-700">Output:</h2>
+            <textarea id="output" class="w-full h-72 border-2 border-gray-300 rounded-lg p-4 mt-2 resize-none focus:ring-2 focus:ring-purple-500 bg-gray-50" readonly></textarea>
+        </div>
+    </div>
+
+    <!-- Load scripts as ES6 modules -->
+    <script type="module" src="/block.js"></script>
+    <script type="module" src="/blockchain.js"></script>
+    <script type="module" src="/main.js"></script>
 </body>
 </html>
